@@ -2,7 +2,7 @@ source("sim_setup.R")
 
 library(data.table)
 
-load("mf_generation_data.RData")
+load("../data/mf_generation_data.RData")
 sim <- read.table("curr_gen_sim_params.csv", sep = ",", header = F)[,1:3]
 
 # data sets

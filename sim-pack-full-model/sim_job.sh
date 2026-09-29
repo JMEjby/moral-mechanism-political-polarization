@@ -7,16 +7,9 @@
 #$ -l h_rt=100:00:00
 #$ -l h_vmem=50G
 
-# Initialise the environment modules
 . /etc/profile.d/modules.sh
-
-# Load R
 module load R/4.4
-
-# Load java
 module load java/jdk-22.0.1
-
-# load python for pip install
 module load anaconda
 
 if ! command -v csvstack &> /dev/null; then
@@ -28,27 +21,39 @@ fi
 
 export RUN_MODE=remote
 
-# generate parameters
-Rscript generate_params.R # requires libraries
+SIM_TIMEOUT=3600
+MAX_PASSES=5
 
-cp gen_sim_params_fixed.csv /home/s1917169/moral-mechanism-political-polarization/sim-pack-full-model # save params in a permanent location
+run_one_sim() {
+    java -cp app/netlogo-6.4.0.jar:. -Dnetlogo.extensions.dir=. ModelSim &
+    sim_pid=$!
+    ( sleep "$SIM_TIMEOUT"; kill -9 "$sim_pid" 2>/dev/null ) &
+    killer_pid=$!
+    wait "$sim_pid" 2>/dev/null
+    kill -9 "$killer_pid" 2>/dev/null
+    wait "$killer_pid" 2>/dev/null
+}
 
-# compile simulation file
-javac -cp app/netlogo-6.4.0.jar ModelSim.java # requires csv and rnd extension folders and param and mf csv files
+Rscript generate_params.R
+cp gen_sim_params_fixed.csv /home/s1917169/moral-mechanism-political-polarization/sim-pack-full-model
+javac -cp app/netlogo-6.4.0.jar ModelSim.java
 
-PARAM_FILE="gen_sim_params.csv"
-
-if [ ! -f "$PARAM_FILE" ]; then
-    echo "Could not find parameter file."
-    exit 1
-fi
-
-# Run the program
-while [ -f "$PARAM_FILE" ]; do
-    Rscript sim_track.R # updates sim files
-    Rscript generate_agent_mfs.R # requires a pre req RData to be in the same folder and libraries
-    # Run model simulation
-    java -cp app/netlogo-6.4.0.jar:. -Dnetlogo.extensions.dir=. ModelSim
+pass=0
+while : ; do
+    pass=$((pass + 1))
+    echo ">>> Simulation pass $pass"
+    while [ -f "gen_sim_params.csv" ]; do
+        Rscript sim_track.R
+        Rscript generate_agent_mfs.R
+        run_one_sim
+    done
+    Rscript check_missing.R
+    if [ ! -f "gen_sim_params.csv" ]; then
+        echo ">>> All sims complete after $pass pass(es)."; break
+    fi
+    if [ "$pass" -ge "$MAX_PASSES" ]; then
+        echo ">>> Reached MAX_PASSES with sims still incomplete (see above)."; break
+    fi
 done
 
 csvstack ./outputs/raw_csv/*.csv > ./outputs/combined_data/Turtle_data_raw.csv

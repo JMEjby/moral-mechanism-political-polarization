@@ -1,18 +1,7 @@
 #!/bin/sh
-# Local runner for the data-processing stage (no Grid Engine / module loads).
-#
-# Usage: from inside the data-processing/ folder, run
-#     sh processing_run_local.sh
-#
-# Prerequisites:
-#   * R with data.table, stringr, igraph and arrow installed in your system
-#     library
-#   * csvkit (provides csvstack) for the combine step:  pip install csvkit
-#
-# Reads raw simulation output from ../sim-pack-full-model/outputs/, writes all
-# intermediate data to intermediate/, and writes the final parquet to ../data/.
 
-export RUN_MODE=local
+export RUN_MODE=local # switch to remote if running on cluster
+export DATASET=sample # switch to full for comeplete dataset
 
 Rscript 1-turtle_post_processing.R
 Rscript 2-link_post_processing.R

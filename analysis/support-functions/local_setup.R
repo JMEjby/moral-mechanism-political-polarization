@@ -43,7 +43,9 @@ if (exists("script")) {
       c("sample", "tick", "who", "identity", "unhappy", "conflicted", "cluster")
     } else if (script == "space") {
       c("sample", "tick", "who", "x_cor", "y_cor", "identity", "unhappy", "cluster",
-        "perceived_ingroup_n", "actual_ingroup_n", "total_neighbours", "d_prime_ingroup")
+        "perceived_ingroup_n", "actual_ingroup_n", "total_neighbours",
+        "hit_rate", "false_alarm", "world_size", "density",
+        "conflict_range", "ch-prev", "ch_prop", "ch_inv", "homophily", "distol", "dt_offset")
     } else if (script == "moral_clusters") {
       c("sample", "tick", "who", "identity", "cluster",
         "care_weight", "fairness_weight", "ingroup_loyalty_weight",

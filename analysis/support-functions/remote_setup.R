@@ -42,7 +42,9 @@ if (exists("script")) {
     } else if (script == "space") {
       read_parquet(data_path, col_select = c(
         "sample", "tick", "who", "x_cor", "y_cor", "identity", "unhappy", "cluster",
-        "perceived_ingroup_n", "actual_ingroup_n", "total_neighbours", "d_prime_ingroup"
+        "perceived_ingroup_n", "actual_ingroup_n", "total_neighbours",
+        "hit_rate", "false_alarm", "world_size", "density",
+        "conflict_range", "ch-prev", "ch_prop", "ch_inv", "homophily", "distol", "dt_offset"
       ))
     } else if (script == "moral_clusters") {
       read_parquet(data_path, col_select = c(
