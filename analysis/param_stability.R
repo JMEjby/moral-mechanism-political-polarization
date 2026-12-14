@@ -1,4 +1,3 @@
-
 script <- "stability_params"
 source("local_full_setup.R")
 
@@ -69,9 +68,7 @@ time_happy_plot_param_split_s2 <-
   base_theme
 
 (time_happy_plot_param_split_s1 / time_happy_plot_param_split_s2) + 
-  plot_annotation(tag_levels = "A",
-                  title = "Agent satisfaction over time by dissimilarity tolerance penalty and conflict range parameter settings") +
-  plot_layout(guides = "collect") &
+  plot_annotation(tag_levels = "A") + plot_layout(guides = "collect") &
   theme(legend.position = "bottom",
         plot.tag = element_text(size = title),
         title = element_text(size = title),
