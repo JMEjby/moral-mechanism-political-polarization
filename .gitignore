@@ -25,9 +25,25 @@ sim-pack-full-model/outputs/raw_csv/*
 sim-pack-full-model/outputs/combined_data/*
 !sim-pack-full-model/outputs/combined_data/.gitkeep
 
+# Local sample simulations: keep the empty folders, ignore the contents
+sim-pack-sample/outputs/raw_txt/*
+!sim-pack-sample/outputs/raw_txt/.gitkeep
+sim-pack-sample/outputs/raw_csv/*
+!sim-pack-sample/outputs/raw_csv/.gitkeep
+sim-pack-sample/outputs/combined_data/*
+!sim-pack-sample/outputs/combined_data/.gitkeep
+
 # Transient files produced during a simulation run
 sim-pack-full-model/gen_sim_params.csv
 sim-pack-full-model/curr_gen_sim_params.csv
 sim-pack-full-model/cons_mfs.csv
 sim-pack-full-model/lib_mfs.csv
+sim-pack-full-model/ModelSim.class
+
+sim-pack-sample/gen_sim_params_fixed.csv
+sim-pack-sample/curr_gen_sim_params.csv
+sim-pack-sample/cons_mfs.csv
+sim-pack-sample/lib_mfs.csv
+sim-pack-sample/ModelSim.class
+
 README.html
